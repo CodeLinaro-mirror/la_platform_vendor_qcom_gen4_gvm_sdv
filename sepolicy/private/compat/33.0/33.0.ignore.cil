@@ -6,7 +6,6 @@
 (typeattributeset new_objects
   ( new_objects
     mesh_missing_vms_prop
-    nsfs
     open_dice_device
     orchestrator_power_boot_complete_prop
     orchestrator_vehicle_boot_complete_prop

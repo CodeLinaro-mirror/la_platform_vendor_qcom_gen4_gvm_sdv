@@ -53,6 +53,10 @@ AUDIO_USE_STUB_HAL := false
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_MANUFACTURER := Qualcomm
 
+# sdv_core_base adds ro.soc.manufacturer using PRODUCT_MANUFACTURER=Google.
+# Remove that inherited value and set the target-specific manufacturer below.
+PRODUCT_VENDOR_PROPERTIES := $(filter-out ro.soc.manufacturer=%,$(PRODUCT_VENDOR_PROPERTIES))
+
 ifeq ($(TARGET_SINGLE_TREE), true)
   PRODUCT_ENFORCE_PRODUCT_PARTITION_INTERFACE := true
 
@@ -75,8 +79,8 @@ ifeq ($(TARGET_SINGLE_TREE), true)
   AUDIO_FEATURE_ENABLED_SVA_MULTI_STAGE := true
 endif
 
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.soc.manufacturer=$(PRODUCT_MANUFACTURER) \
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.soc.manufacturer=$(PRODUCT_MANUFACTURER)
 
 # Enable support for APEX updates
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
