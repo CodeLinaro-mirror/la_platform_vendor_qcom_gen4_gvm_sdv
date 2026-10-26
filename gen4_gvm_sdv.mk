@@ -8,7 +8,6 @@ SDV_OPEN_DICE_PROVIDER_PACKAGES := \
 
 PRODUCT_PACKAGES += \
     sample_dice_handover_file \
-    android.sdv.hardware.security.keymint-service.nonsecure
 
 SDV_SOMEIP_BROKER_CONFIG := broker_config.json
 
@@ -765,7 +764,7 @@ endif
 
 LOCAL_PATH := $(call my-dir)
 
-TARGET_USES_QMAA_OVERRIDE_KMGK := false
+TARGET_USES_QMAA_OVERRIDE_KMGK := true
 
 DEVICE_MANIFEST_FILE := device/qcom/gen4_gvm_sdv/manifest.xml
 
@@ -797,7 +796,7 @@ PRODUCT_PACKAGES += sdv_multi_display_sample_rust \
 #include packages/services/display_safety/service/product/harry_apex/product.mk
 include device/google/sdv_display_safety/sdv_harry_common.mk
 
-KMGK_USE_QTI_SERVICE := false
+KMGK_USE_QTI_SERVICE := true
 
 #MAKEFILE_DIR := vendor/qcom/defs/product-defs/system
 #EXCLUDE_MAKEFILES := $(MAKEFILE_DIR)/sensor_product.mk
@@ -807,15 +806,6 @@ KMGK_USE_QTI_SERVICE := false
 # Include the filtered makefiles
 #$(foreach mk, $(INCLUDE_MAKEFILES), $(call inherit-product-if-exists, $(mk)))
 #$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
-
-# SDV provides its own non-secure KeyMint (sdv_keymint_nonsecure) that replaces the AOSP
-# software keymint. Remove the AOSP packages to prevent VINTF manifest conflicts on
-# android.hardware.security.{keymint,secureclock,sharedsecret}/default.
-PRODUCT_PACKAGES := $(filter-out \
-    android.hardware.security.keymint-service \
-    android.hardware.security.keymint-service.rc \
-    android.hardware.security.keymint-service.nonsecure \
-    ,$(PRODUCT_PACKAGES))
 
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     device/qcom/gen4_gvm_sdv/compatibility_matrix.xml
@@ -878,5 +868,3 @@ PRODUCT_PACKAGES_DEBUG += \
 LOCAL_ANDROIDBOOT_INIT_RC := /vendor/etc/init/hw/init.target.rc
 
 PRODUCT_ENFORCE_VINTF_MANIFEST := false
-
-
