@@ -168,7 +168,7 @@ ifneq ($(AB_OTA_UPDATER),true)
   TARGET_RECOVERY_UPDATER_LIBS += librecovery_updater_msm
 endif
 
-TARGET_RECOVERY_FSTAB := device/qcom/gen4_gvm/gen4_fstab_metadata_f2fs/fstab.gen4.qti
+TARGET_RECOVERY_FSTAB := device/qcom/gen4_gvm_sdv/fstab.gen4.qti
 
 #Enable Metadata compilation and adding metadata related attributes
 BOARD_USES_METADATA_PARTITION := true

@@ -52,8 +52,6 @@ service vendor.modprobe /vendor/bin/vendor_modprobe.sh
     disabled
     stdio_to_kmsg
     seclabel u:r:vendor_modprobe:s0
-    import service_dlkm
-    on service_dlkm_started
 
 service vendor.agm-1-0 /vendor/bin/hw/agmipcservice
     class core
