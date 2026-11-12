@@ -2,6 +2,9 @@ TARGET_BOARD_DERIVATIVE_SUFFIX := _sdv
 SDV_VM_LEVEL_PERMISSIONS_MODULE := com.oem.sdv.authz.allow_all.core
 TARGET_SDV_ENABLED := true
 
+# Use platform-native GBM (libgbm_la) in libhar_gl_context for SDV.
+$(call soong_config_set,display_safety,use_platform_gbm,true)
+
 SDV_OPEN_DICE_PROVIDER_PACKAGES := \
     init_open_dice \
     sample_dice_handover_file \
